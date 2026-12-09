@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { nav } from "@/config/site";
+import { miPlan, nav } from "@/config/site";
 import { Logo } from "./Logo";
 import { CartButton } from "./shop/CartButton";
 
@@ -58,6 +58,13 @@ export function Header() {
 
         <div className="flex items-center gap-2 sm:gap-3">
           <CartButton />
+          {/* La app de planificación es una página aparte: enlace normal (recarga completa) */}
+          <a
+            href={miPlan.href}
+            className="hidden rounded-sm border border-white/25 px-4 py-2.5 font-display text-sm font-bold uppercase tracking-wider text-white transition hover:border-sport hover:text-sport sm:inline-block"
+          >
+            {miPlan.label}
+          </a>
           <Link
             href="/inscripcion"
             className="hidden rounded-sm bg-sport px-5 py-2.5 font-display text-sm font-bold uppercase tracking-wider text-ink transition hover:bg-sport-600 sm:inline-block"
@@ -98,6 +105,11 @@ export function Header() {
               </Link>
             </li>
           ))}
+          <li className="border-b border-white/5">
+            <a href={miPlan.href} className="flex items-center justify-between py-4 font-display text-2xl font-bold uppercase tracking-wide text-white">
+              {miPlan.label} <span className="font-sans text-sm font-medium normal-case tracking-normal text-mist">Alumnos</span>
+            </a>
+          </li>
         </ul>
         <Link
           href="/inscripcion"

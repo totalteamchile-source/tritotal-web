@@ -2,16 +2,9 @@
 
 import { useState } from "react";
 import type { Competition, CompetitionType } from "@/content/events";
+import { fmtRange } from "./fechas";
 
-const fmt = (iso: string) =>
-  new Date(iso + "T12:00:00").toLocaleDateString("es-CL", { day: "2-digit", month: "short", year: "numeric" });
 
-/** "07 nov 2026" o "07–08 nov 2026" si dura más de un día. */
-export const fmtRange = (from: string, to?: string) => {
-  if (!to || to === from) return fmt(from);
-  if (from.slice(0, 7) === to.slice(0, 7)) return `${from.slice(8)}–${fmt(to)}`;
-  return `${fmt(from)} – ${fmt(to)}`;
-};
 
 const monthLabel = (iso: string) =>
   new Date(iso + "T12:00:00").toLocaleDateString("es-CL", { month: "long", year: "numeric" });
