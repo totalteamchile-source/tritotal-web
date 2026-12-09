@@ -342,6 +342,51 @@ label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
 .copy{grid-column:1/-1;text-align:center;font-size:13px;color:#5a6778;border-top:1px solid #e2e7ee;padding-top:16px;margin-top:4px}
 @media(max-width:600px){.foot .wrap{grid-template-columns:minmax(0,1fr)}.foot .sep{height:1px}.brandLk .pic{height:auto}}
 </style>
+<style>
+/* Descarga PDF (se imprime con "Guardar como PDF") */
+.pdfm{position:relative}.pdfm summary{list-style:none;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--navy);background:var(--navy);color:#fff;font-weight:600;display:flex;align-items:center;gap:6px;cursor:pointer}
+.pdfm summary::-webkit-details-marker{display:none}.pdfm summary:focus-visible{outline:3px solid var(--bike);outline-offset:2px}
+.pdfm>div{position:absolute;right:0;top:calc(100% + 6px);z-index:5;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px;display:flex;flex-direction:column;gap:4px;min-width:220px;box-shadow:0 12px 30px -12px #0005}
+.pdfm>div button{text-align:left;background:var(--card);border:0}.pdfm>div small{display:block;font-weight:500;color:var(--mut);font-size:13px}
+#printDoc{display:none}
+@media print{
+  @page{size:A4;margin:11mm 11mm 12mm}
+  :root{color-scheme:light}
+  body{background:#fff!important;color:#0f1a2a}
+  body>*:not(#printDoc){display:none!important}
+  #printDoc{display:block;-webkit-print-color-adjust:exact;print-color-adjust:exact;font:11pt/1.4 Barlow,system-ui,sans-serif;color:#0f1a2a}
+}
+.pdoc h1{font:800 26pt/1.05 "Barlow Condensed",sans-serif;margin:2px 0 4px;color:#1d1e56}
+.pcv{display:flex;align-items:center;gap:12px}.pcv img{height:44px;width:auto}
+.pcb{display:flex;flex-direction:column;line-height:1}.pcb b{font:800 19pt/1 "Barlow Condensed",sans-serif;letter-spacing:1px;text-transform:uppercase;color:#1d1e56}.pcb span{font-size:10pt;color:#5a6778;margin-top:3px}
+.pcr{margin-left:auto;text-align:right;display:flex;flex-direction:column}.pcr b{font:700 15pt "Barlow Condensed",sans-serif;color:#1d1e56}.pcr span{font-size:9.5pt;color:#5a6778}
+.pstripe{height:5px;margin:10px 0 14px;background:linear-gradient(90deg,#e4da19 0 33.3%,#1be541 33.3% 66.6%,#5061ef 66.6%)}
+.plab{display:block;font:700 8pt Barlow,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#5a6778}
+.prace{display:flex;gap:16px;align-items:center;justify-content:space-between;background:#1d1e56;color:#fff;border-radius:12px;padding:14px 18px;break-inside:avoid}
+.prace .plab{color:#c9cdf5}.prace h1{color:#fff}.prace p{margin:0;color:#e8eaff}
+.pmeta{display:inline-flex!important;gap:8px;align-items:center;margin-top:8px!important;background:#e4da19;color:#1a1400!important;border-radius:8px;padding:4px 10px;font:800 13pt "Barlow Condensed",sans-serif}
+.pmeta span{font:700 7.5pt Barlow;text-transform:uppercase;background:#1d1e56;color:#fff;border-radius:4px;padding:2px 5px}
+.pdays{flex:none;text-align:center;border:3px solid #1be541;border-radius:50%;width:92px;height:92px;display:grid;place-content:center}.pdays b{font:800 28pt/1 "Barlow Condensed",sans-serif}.pdays span{font-size:8pt;line-height:1.1;color:#c9cdf5;max-width:9ch}
+.pgl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 4px;break-inside:avoid}.pgl ul{margin:4px 0 0;padding-left:18px}.pgl li{margin:2px 0}
+.pnote{background:#f6f2c0;border-left:4px solid #e4da19;border-radius:8px;padding:8px 12px}.pnote p{margin:4px 0 0;white-space:pre-wrap}
+.pw{margin-top:16px}.pw+.pw{break-before:page;margin-top:0}
+.pwh{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;border-bottom:2px solid #1d1e56;padding-bottom:4px;break-after:avoid}
+.pwn{font:800 17pt/1 "Barlow Condensed",sans-serif;color:#1d1e56;margin-right:10px}.pwn small{font:600 10pt Barlow;color:#5a6778}.pwd{font-size:10pt;color:#5a6778;white-space:nowrap}.pwh>div:first-child{flex:none}
+.pwt{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;font-size:8.5pt}.pwt span{border-left:4px solid var(--c);background:#f4f7fb;border-radius:4px;padding:1px 6px}.pwt b{padding:1px 4px}
+.pwf{margin:6px 0 2px;font-size:10pt}
+.pdt{width:100%;border-collapse:collapse;margin-top:4px}
+.pdt tr{break-inside:avoid}.pdt th,.pdt td{border-bottom:1px solid #e2e7ee;padding:6px 4px;vertical-align:top;text-align:left}
+.pdt th{width:74px}.pdt th b{display:block;font:700 12pt/1.1 "Barlow Condensed",sans-serif;color:#1d1e56}.pdt th small{font-size:8.5pt;color:#5a6778;font-weight:500}
+.pdt tr.free th b{color:#9aa3b5}.pfree{color:#9aa3b5;font-size:9.5pt}
+.pss{border-left:5px solid var(--c);background:#f4f7fb;border-radius:6px;padding:5px 9px;margin-bottom:5px}.pss:last-child{margin-bottom:0}
+.pss.rest{background:#fff;border-left-color:#b4b9cc}.pss.rest p{margin:2px 0 0;font-size:9.5pt;color:#5a6778}
+.psh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.psh b{font-size:11pt}.psm{font-size:9pt;color:#5a6778}
+.psz{font:700 8.5pt Barlow;background:var(--z);color:#1a1400;border-radius:4px;padding:0 6px}
+.pck{margin-left:auto;width:13px;height:13px;border:1.5px solid #8a93a6;border-radius:3px}
+.pzt{margin:2px 0 0;font-size:9pt;color:#3b4a8f}.pdd{margin:3px 0 0;font-size:9.5pt;white-space:pre-wrap}
+.pleg{margin-top:14px;break-inside:avoid}.pleg div{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:8.5pt;margin-top:3px}.pleg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.pft{display:flex;justify-content:space-between;margin-top:14px;padding-top:6px;border-top:1px solid #e2e7ee;font-size:8.5pt;color:#5a6778}
+</style>
 <footer class="foot"><div class="wrap">
   <a class="brandLk" href="/"><span class="lab">Nuestro equipo</span><span class="pic"><img src="/mi-plan/logo.png" alt="Tri Total Team" width="161" height="110"></span><span class="url">Volver a tritotalteam.cl</span></a>
   <span class="sep" aria-hidden="true"></span>
@@ -662,10 +707,56 @@ function zoneBox(x,f){
   const t4=sec(f?.t400),t2=sec(f?.t200);if(x.sp==='swim'&&t4&&t2&&t4>t2){const c=(t4-t2)/2;const b=[[15,null],[8,12],[3,6],[-1,3],[null,-2]][z];T.push(b[1]==null?'más lento que '+ms(c+b[0])+' /100 m':b[0]==null?'más rápido que '+ms(c+b[1])+' /100 m':ms(c+b[0])+'–'+ms(c+b[1])+' /100 m')}
   return `<div class="zbx"><span class="zp" style="background:${ZC[z]};color:${z===1||z===4?'#fff':'#1a1400'}">Z${z+1}</span><div><b>${ZN[z]}</b><span>${T.length?esc(T.join(' · ')):'Completa tu ficha (FC máx, FTP, ritmo umbral) para ver tus números.'}</span>
    <span class="zl">${[0,1,2,3,4].map(i=>`<i style="background:${ZC[i]};opacity:${i===z?1:.25}"></i>`).join('')}</span></div></div>`}
+/* ---------- PDF DE LA PLANIFICACIÓN ---------- */
+let pdfCtx=null;
+function zoneTxt(x,f){
+  if(x.int==='Test')return 'Test: a fondo y parejo';
+  const m=/^Z([1-5])$/.exec(x.int||'');if(!m)return '';const z=+m[1]-1;const T=[];
+  const fm=+f?.fcmax;if(fm>0){const b=[[.5,.6],[.6,.7],[.7,.8],[.8,.9],[.9,1]][z];T.push(Math.round(fm*b[0])+'–'+Math.round(fm*b[1])+' ppm')}
+  const ftp=+f?.ftp;if((x.sp==='bike'||x.sp==='brick')&&ftp>0){const b=[[0,.55],[.56,.75],[.76,.9],[.91,1.05],[1.06,1.2]][z];T.push((z?Math.round(ftp*b[0])+'–':'< ')+Math.round(ftp*b[1])+' W')}
+  const um=sec(f?.umbral);if(x.sp==='run'&&um){const b=[[1.29,null],[1.14,1.29],[1.06,1.13],[.99,1.05],[null,.99]][z];T.push(b[1]==null?'más lento que '+ms(um*b[0])+' /km':b[0]==null?'más rápido que '+ms(um*b[1])+' /km':ms(um*b[0])+'–'+ms(um*b[1])+' /km')}
+  const t4=sec(f?.t400),t2=sec(f?.t200);if(x.sp==='swim'&&t4&&t2&&t4>t2){const c=(t4-t2)/2;const b=[[15,null],[8,12],[3,6],[-1,3],[null,-2]][z];T.push(b[1]==null?'más lento que '+ms(c+b[0])+' /100 m':b[0]==null?'más rápido que '+ms(c+b[1])+' /100 m':ms(c+b[0])+'–'+ms(c+b[1])+' /100 m')}
+  return ZN[z]+(T.length?' · '+T.join(' · '):'')}
+function pdfWeek(w,i,n,f){
+  const ws=pd(w.start);const ss=(w.s||[]);const tot={};
+  for(const x of ss)if(x.sp!=='rest')tot[x.sp]=(tot[x.sp]||0)+(+x.min||0);const all=Object.values(tot).reduce((a,b)=>a+b,0);
+  let h=`<section class="pw"><header class="pwh"><div><span class="pwn">Semana ${i+1}<small> de ${n}</small></span>${ws?`<span class="pwd">${esc(ws.toLocaleDateString('es-CL',{day:'numeric',month:'long'}))} – ${esc(addD(ws,6).toLocaleDateString('es-CL',{day:'numeric',month:'long',year:'numeric'}))}</span>`:''}</div>
+   <div class="pwt">${Object.entries(tot).map(([k,m])=>`<span style="--c:${(SP[k]||SP.run)[1]}">${esc(SP[k]?.[0]||k)} ${esc(hm(m))}</span>`).join('')}${all?`<b>Total ${esc(hm(all))}</b>`:''}</div></header>
+   ${w.focus?`<p class="pwf"><b>Foco de la semana:</b> ${esc(w.focus)}</p>`:''}<table class="pdt"><tbody>`;
+  for(let d=0;d<7;d++){const dx=ss.filter(x=>+x.day===d);const dt=ws?addD(ws,d):null;
+    h+=`<tr class="${dx.length?'':'free'}"><th><b>${DIAS[d]}</b>${dt?`<small>${esc(dt.toLocaleDateString('es-CL',{day:'numeric',month:'short'}))}</small>`:''}</th><td>${dx.length?dx.map(x=>{const sp=SP[x.sp]||SP.run;
+      if(x.sp==='rest')return `<div class="pss rest" style="--c:${sp[1]}"><b>${esc(x.title||'Descanso')}</b>${x.det?`<p>${esc(x.det)}</p>`:''}</div>`;
+      const zt=zoneTxt(x,f);const zn=/^Z([1-5])$/.exec(x.int||'');
+      return `<div class="pss" style="--c:${sp[1]}"><div class="psh"><b>${esc(x.title||sp[0])}</b><span class="psm">${esc(sp[0])}${x.min?' · '+esc(hm(x.min)):''}</span>${x.int?`<span class="psz" style="--z:${zn?ZC[+zn[1]-1]:'#1d1e56'};color:${!zn||zn[1]==='2'||zn[1]==='5'?'#fff':'#1a1400'}">${esc(x.int)}</span>`:''}<span class="pck" aria-hidden="true"></span></div>
+       ${zt?`<p class="pzt">${esc(zt)}</p>`:''}${x.det?`<p class="pdd">${esc(x.det)}</p>`:''}</div>`}).join(''):'<span class="pfree">Libre</span>'}</td></tr>`}
+  return h+'</tbody></table></section>'}
+function printPlan(scope){
+  if(!pdfCtx)return;const {p,f,name}=pdfCtx;const weeks=p.weeks||[];if(!weeks.length)return;
+  const list=scope==='all'?weeks.map((w,i)=>[w,i]):[[weeks[wi]||weeks[0],wi||0]];
+  const rd=pd(p.raceDate),days=rd?Math.round((rd-today())/864e5):null;const goals=(p.goals||'').split('\n').map(x=>x.trim()).filter(Boolean);
+  const hoy=today().toLocaleDateString('es-CL',{day:'numeric',month:'long',year:'numeric'});
+  let h=`<div class="pdoc"><header class="pcv"><img src="/mi-plan/tri-icon.png" alt="" width="98" height="52"><div class="pcb"><b>Tri Total Team</b><span>Planificación de entrenamiento</span></div><div class="pcr">${name?`<b>${esc(name)}</b>`:''}<span>${scope==='all'?'Plan completo · '+weeks.length+(weeks.length===1?' semana':' semanas'):'Semana '+((wi||0)+1)+' de '+weeks.length}</span></div></header>
+   <div class="pstripe"></div>
+   <section class="prace"><div><span class="plab">Objetivo</span><h1>${esc(p.race||'Mi próxima carrera')}</h1>
+    <p>${[p.dist,rd?rd.toLocaleDateString('es-CL',{day:'numeric',month:'long',year:'numeric'}):'Fecha por confirmar'].filter(Boolean).map(esc).join(' · ')}</p>${p.meta?`<p class="pmeta"><span>Mi meta</span>${esc(p.meta)}</p>`:''}</div>
+    ${days!=null&&days>=0?`<div class="pdays"><b>${days}</b><span>${days===1?'día':'días'} para la carrera</span></div>`:''}</section>
+   ${goals.length||p.note?`<section class="pgl">${goals.length?`<div><span class="plab">Objetivos</span><ul>${goals.map(g=>`<li>${esc(g)}</li>`).join('')}</ul></div>`:''}${p.note?`<div class="pnote"><span class="plab">Mensaje del coach</span><p>${esc(p.note)}</p></div>`:''}</section>`:''}
+   ${list.map(([w,i])=>pdfWeek(w,i,weeks.length,f)).join('')}
+   <section class="pleg"><span class="plab">Zonas de intensidad</span><div>${ZN.map((z,i)=>`<span><i style="background:${ZC[i]}"></i>Z${i+1} ${esc(z)}</span>`).join('')}</div></section>
+   <footer class="pft"><span>tritotalteam.cl · Maipú, Chile</span><span>Generado el ${esc(hoy)}</span></footer></div>`;
+  let box=document.getElementById('printDoc');if(!box){box=document.createElement('div');box.id='printDoc';document.body.append(box)}
+  box.innerHTML=h;const t0=document.title;
+  const slug=s=>(s||'').normalize('NFD').replace(/[^\w\s-]/g,'').trim().replace(/\s+/g,'-');
+  document.title=['Plan',slug(name),scope==='all'?'completo':'semana-'+((wi||0)+1)].filter(Boolean).join('-');
+  const done=()=>{document.title=t0;box.innerHTML='';removeEventListener('afterprint',done)};addEventListener('afterprint',done);
+  const imgs=[...box.querySelectorAll('img')].filter(i=>!i.complete);
+  Promise.all(imgs.map(i=>new Promise(r=>{i.onload=i.onerror=r}))).then(()=>setTimeout(()=>print(),50));
+}
 function renderAthlete(p,pr,editable,acts,f){
   acts=acts||[];
   if(!p){state('Aún no tienes planificación','Tu entrenador la subirá pronto. Esta página se actualiza sola.');return}
   const weeks=(p.weeks||[]).slice().sort((a,b)=>a.start<b.start?-1:1);p={...p,weeks};
+  pdfCtx={p,f,name:coach?nm(sel):(f?.nombre||'').trim()};
   if(wi==null||wi>=weeks.length)wi=curWeek(p);
   const w=weeks[wi]||{s:[]},ws=pd(w.start);
   const rd=pd(p.raceDate),days=rd?Math.round((rd-today())/864e5):null;
@@ -675,7 +766,8 @@ function renderAthlete(p,pr,editable,acts,f){
   if(!weeks.length){app.innerHTML=html+'<div class="empty">No hay semanas cargadas.</div>';return}
   // ----- semana interactiva -----
   html+=`<div class="weekNav" id="semana"><h2>Mi semana${ws?` <span class="wr">${esc(fmtD(ws))} – ${esc(fmtD(addD(ws,6)))}</span>`:''}</h2>
-   <div class="btns"><button data-a="prev" ${wi==0?'disabled':''} aria-label="Semana anterior">←</button><button data-a="hoy">Hoy</button><button data-a="next" ${wi==weeks.length-1?'disabled':''} aria-label="Semana siguiente">→</button></div></div>
+   <div class="btns"><button data-a="prev" ${wi==0?'disabled':''} aria-label="Semana anterior">←</button><button data-a="hoy">Hoy</button><button data-a="next" ${wi==weeks.length-1?'disabled':''} aria-label="Semana siguiente">→</button>
+    <details class="pdfm"><summary>↓ PDF</summary><div><button data-pdf="week">Esta semana<small>Semana ${wi+1} de ${weeks.length}</small></button><button data-pdf="all">Plan completo<small>${weeks.length} ${weeks.length===1?'semana':'semanas'}</small></button></div></details></div></div>
    <p class="focus">Semana ${wi+1} de ${weeks.length}${w.focus?` · <b>Foco:</b> ${esc(w.focus)}`:''}</p>`;
   const keys=new Set((w.s||[]).map(x=>w.id+':'+x.id));
   const wEnd=ws?fd(addD(ws,6)):'',wSt=ws?fd(ws):'';
@@ -726,6 +818,7 @@ function renderAthlete(p,pr,editable,acts,f){
 }
 app.addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.pdf){b.closest('details')?.removeAttribute('open');printPlan(b.dataset.pdf);return}
   if(b.dataset.day!=null&&!b.dataset.jump){const wk=(coach?draft:plan)?.weeks?.slice().sort((a,c)=>a.start<c.start?-1:1)[wi];if(wk)selDay[wk.id]=+b.dataset.day;rerender();return}
   if(b.dataset.jump){const[i,d]=b.dataset.jump.split('|').map(Number);wi=i;const src=coach?draft:plan;const wk=src?.weeks?.slice().sort((a,c)=>a.start<c.start?-1:1)[i];if(wk)selDay[wk.id]=d;rerender();document.getElementById('semana')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
   if(b.dataset.col){const k=b.dataset.col;colA.has(k)?colA.delete(k):colA.add(k);rerender();return}
