@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getCompetitions, getResults } from "@/lib/data";
-import { CalendarTabs, fmtRange } from "./CalendarTabs";
+import { CalendarTabs } from "./CalendarTabs";
+import { fmtRange } from "./fechas";
 import { PageHero, Pending, Section, SectionTitle, ButtonLink } from "@/components/ui";
 
 export const metadata: Metadata = {

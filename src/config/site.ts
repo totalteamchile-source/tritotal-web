@@ -48,3 +48,6 @@ export const nav = [
   { href: "/tienda", label: "Tienda" },
   { href: "/contacto", label: "Contacto" },
 ];
+
+/** Acceso de alumnos a su planificación (app en public/mi-plan/). Enlace normal, no de Next. */
+export const miPlan = { href: "/mi-plan", label: "Mi plan" };

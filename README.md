@@ -151,3 +151,18 @@ Sin base de datos se cargan en `src/content/sponsors.ts`. Requiere `supabase/mig
 
 El sitio incluye Vercel Web Analytics (`<Analytics />` en `src/app/layout.tsx`, sin cookies). Para ver los datos:
 Vercel → proyecto **tritotal-web** → pestaña **Analytics** → **Enable** (una sola vez).
+
+## App "Mi plan" (planificación de alumnos)
+
+Ruta `/mi-plan` (enlace "Mi plan" en el menú). Es la app de planificación que antes vivía como artifact de Claude:
+el entrenador arma el plan semanal de cada alumno y el alumno ve su semana, marca sesiones, llena su ficha y
+sube sus archivos de Garmin (.fit, .zip, .gpx, .tcx) para comparar lo planificado con lo realizado.
+
+- Archivos: `public/mi-plan/` (`index.html` = la app, `fit.js` = lector de archivos Garmin, `datos.js` = conexión con el sitio).
+- Datos: tabla `mi_plan_docs` en Supabase, a través de `POST /api/mi-plan/datos`, que valida permisos en el servidor.
+- **Entrenador** = cualquier usuario del panel `/admin` (admin o entrenador). Ve a todos los alumnos.
+- **Alumno** = cuenta creada por el entrenador desde la misma app ("Crear cuenta de alumno": nombre, correo y contraseña temporal). Solo ve y edita sus propios datos; el plan y las carreras solo los cambia el entrenador.
+
+### Activarla
+1. Ejecutar `supabase/migrations/0010_mi_plan.sql` en **SQL Editor**.
+2. Requiere las mismas variables que el panel (`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`).
